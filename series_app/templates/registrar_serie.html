@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="w-100" style="max-width: 480px;">
+    <h2 class="mb-4 text-center text-white">Cadastro</h2>
+
+    <form method="post" enctype="multipart/form-data" class="border p-4 rounded bg-white shadow">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label destaque-label">{{ field.label }}</label>
+          {{ field|add_class:"form-control hover-highlight" }}
+
+          {% if field.help_text %}
+            <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="text-center mt-3">
+        <input type="submit" value="Cadastrar" class="btn btn-outline-info px-4 custom-btn">
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  textarea.form-control {
+    max-height: 150px;
+    resize: vertical;
+  }
+
+  form .form-control.hover-highlight:hover {
+    background-color: #f2f5f2 !important;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 6px rgba(24, 11, 214, 0.4);
+    cursor: text;
+  }
+
+  .destaque-label {
+    color: #222;
+    font-weight: 600;
+  }
+
+  form {
+    backdrop-filter: blur(4px);
+  }
+
+  input.custom-btn.btn-outline-info {
+    border-color: #222 !important;
+    color: #222 !important;
+  }
+
+  input.custom-btn.btn-outline-info:hover {
+    background-color: #0dcaf0 !important;
+    color: #fff !important;
+    border-color: #000000 !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+</style>
+{% endblock %}
