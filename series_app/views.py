@@ -17,4 +17,4 @@ class RegistrarSerieView(CreateView):
 class HomeView(ListView):
     model = Dads_Series
     template_name = 'home.html'
-    context_object_name = 'series'  # nome para usar no template
+    context_object_name = 'series' 

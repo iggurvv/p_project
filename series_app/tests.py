@@ -1,3 +1,4 @@
-from django.test import TestCase
+from series_app.models import Dads_Series
 
-# Create your tests here.
+# Apaga todos os registros
+Dads_Series.objects.all().delete()

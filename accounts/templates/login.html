@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="w-100" style="max-width: 420px;">
+    <h2 class="mb-4 text-center text-white">Login</h2>
+
+    <form method="POST" class="border p-4 rounded shadow" style="background-color: #000; border: 2px solid #0dcaf0;">
+      {% csrf_token %}
+
+      <div class="form-group mb-3">
+        {{ login_form.username.errors }}
+        <label class="form-label text-white">Usuário:</label>
+        {{ login_form.username }}
+      </div>
+
+      <div class="form-group mb-3">
+        {{ login_form.password.errors }}
+        <label class="form-label text-white">Senha:</label>
+        {{ login_form.password }}
+      </div>
+
+      <div class="text-center mt-3">
+        <input type="submit" value="Entrar" class="btn custom-btn">
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Inputs */
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    border-radius: 5px;
+    border: 1px solid #0dcaf0;
+    background-color: #fff;
+    color: #000;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  input[type="text"]:hover,
+  input[type="password"]:hover {
+    background-color: #f2f5f2;
+    box-shadow: 0 0 6px rgba(24, 11, 214, 0.4);
+    cursor: text;
+  }
+
+  /* Labels */
+  label {
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Botão com efeito hover */
+  input.custom-btn {
+    padding: 8px 16px;
+    font-size: 16px;
+    border: 2px solid #0dcaf0;
+    color: #0dcaf0;
+    background-color: #000;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+
+  input.custom-btn:hover {
+    transform: scale(1.1);
+    background-color: #0dcaf0;
+    color: #000;
+    cursor: pointer;
+  }
+
+  /* Formulário */
+  form {
+    backdrop-filter: blur(4px);
+  }
+</style>
+{% endblock %}

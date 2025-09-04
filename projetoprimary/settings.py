@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'series_app',
+    'accounts',
     'widget_tweaks',
 ]
 
