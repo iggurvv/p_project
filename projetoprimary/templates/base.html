@@ -35,7 +35,6 @@
       justify-content: center;
       align-items: center;
       backdrop-filter: blur(5px);
-      /* box-shadow removido */
     }
 
     nav ul {
@@ -82,12 +81,10 @@
       backdrop-filter: blur(5px);
       position: relative;
       z-index: 10;
-      /* box-shadow removido */
     }
 
-    /* Novo estilo para o botão cadastrar */
     .btn-cadastrar {
-      color: #000000 !important; /* Preto bem forte */
+      color: #000000 !important;
       font-weight: 600;
     }
   </style>
@@ -97,18 +94,17 @@
     <nav>
       <ul class="mb-0">
         <li><strong>Olá, Igor</strong></li>
-        <li><a href="#">Nova Série</a></li>
-        <li><a href="#">Séries</a></li>
-        <li><a href="#">Cadastre-se</a></li>
-        <li><a href="#">Login</a></li>
-        <li><a href="#">Sair</a></li>
+        <li><a href="{% url 'registrar_serie' %}">Nova Série</a></li>
+        <li><a href="{% url 'home_inicio' %}">Séries</a></li>
+        <li><a href="{% url 'register' %}">Cadastre-se</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'logout' %}">Sair</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="container my-4">
     {% block content %}
-    {# Exemplo do botão com a classe adicionada #}
     <input type="submit" value="Cadastrar" class="btn btn-primary btn-cadastrar">
     {% endblock %}
   </main>

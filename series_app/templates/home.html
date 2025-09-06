@@ -12,8 +12,8 @@
     }
 
     .series-card {
-      background-color: #e3e1e1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      background-color: transparent; /* fundo transparente */
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); /* sombra mais escura */
       border-radius: 10px;
       overflow: hidden;
       text-align: center;
@@ -24,11 +24,13 @@
       width: 100%;
       height: 200px;
       object-fit: cover;
+      border-radius: 10px; /* bordas arredondadas na imagem também */
     }
 
     .series-card h2 {
       font-size: 1.5rem;
       margin: 10px;
+      color: #fff; /* título em branco para combinar com fundo escuro */
     }
 
     @media (max-width: 768px) {
@@ -40,7 +42,7 @@
     .no-photo {
       padding: 50px 0;
       font-size: 1rem;
-      color: #555;
+      color: #bbb; /* texto mais claro para fundo escuro */
     }
   </style>
 
@@ -49,15 +51,15 @@
       {% for serie in series %}
         <div class="series-card">
           {% if serie.photo %}
-            <img src="{{ serie.photo.url }}" alt="{{ serie.title }}">
+            <img src="{{ serie.photo.url }}" alt="{{ serie.titulo }}">
           {% else %}
             <p class="no-photo">FOTO NÃO DISPONÍVEL</p>
           {% endif %}
-          <h2>{{ serie.title }}</h2>
+          <h2>{{ serie.titulo }}</h2>
         </div>
       {% endfor %}
     {% else %}
-      <p>Nenhuma série registrada.</p>
+      <p style="color:white;">Nenhuma série registrada.</p>
     {% endif %}
   </div>
 {% endblock %}
